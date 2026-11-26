@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect } from "react";
 import { localeConfig, localizedPath, resourceCopy } from "./resource-copy";
 import type { Locale } from "./site-copy";
@@ -39,6 +40,21 @@ export function SiteFooter({
             <a className="site-footer__brand" href="#top" aria-label="Eliyo">
               <span className="site-footer__mark"><img src="/eliyo-mark.svg" alt="" /></span>
               <span>Eliyo</span>
+            </a>
+            <a
+              className="site-footer__product-hunt"
+              href="https://www.producthunt.com/products/eliyo?embed=true&utm_source=badge-featured&utm_medium=badge&utm_campaign=badge-eliyo"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <Image
+                src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1332458&theme=light&t=1795723342298"
+                alt="Eliyo - Your personal car assistant | Product Hunt"
+                width={250}
+                height={54}
+                referrerPolicy="no-referrer"
+                unoptimized
+              />
             </a>
           </div>
           {links}

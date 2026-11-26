@@ -19,7 +19,7 @@ export type LegalDocument = {
 
 const privacyEn: LegalDocument = {
   title: "Privacy Policy",
-  updated: "Last updated: 15.11.2026",
+  updated: "Last updated: 25.11.2026",
   intro: [
     "Eliyo is operated by Artem Naumenko, an individual based in Poland.",
     "Contact: eliyo.app@gmail.com",
@@ -57,7 +57,7 @@ const privacyEn: LegalDocument = {
       heading: "7. Eliyo Assistant and AI features",
       paragraphs: [
         "When you use an AI-supported feature, we may process your prompt, relevant selected-vehicle information, mileage, maintenance and service history, files you choose to include, conversation context, generated responses and technical information needed to operate and secure the feature. Eliyo may provide selected vehicle context automatically so the Assistant can answer questions about your car.",
-        "Depending on the feature and processing path, data may be processed by Google Gemini, Groq or Cloudflare AI. Google Gemini is used for Assistant, vision, search grounding and speech generation. Groq is used for Assistant and vision fallback and speech recognition. Cloudflare AI may convert a PDF to text when document processing follows the Groq path. Not every provider receives every request. Information is sent only to the provider used for the relevant feature. Provider-side processing, operational retention and secondary use are governed by the applicable production configuration and contractual terms.",
+        "Google Gemini and Groq provide Assistant responses, image and document analysis or speech features, depending on the request. Cloudflare AI may extract text from PDFs for processing by Groq. OpenAI is an alternative provider for Assistant, image analysis or transcription, used only if enabled for the relevant processing path. Data is shared with the providers needed to process the request, including a fallback provider if needed. Each provider’s applicable API terms and configuration govern its processing and retention.",
         "Before Eliyo sends personal data to a third-party AI provider, the app presents an AI data disclosure and asks for your explicit permission. You can decline AI processing and continue using Eliyo’s non-AI core features. You can later withdraw this permission through the AI & privacy controls in Eliyo settings. Withdrawing permission prevents future AI processing but does not affect processing that occurred lawfully before withdrawal.",
         "AI results may be cached briefly for reliability, duplicate prevention and usage management. Eliyo does not use AI to make decisions that produce legal or similarly significant effects about you.",
       ],
@@ -124,7 +124,7 @@ const privacyEn: LegalDocument = {
         "Supabase for authentication, database, private file storage and backend functions.",
         "Google and Apple for authentication and app distribution.",
         "RevenueCat for subscription entitlement and purchase-status management.",
-        "Google Gemini, Groq and Cloudflare AI for Assistant, vision, document or speech processing, depending on the feature and processing path.",
+        "Google Gemini, Groq, Cloudflare AI for PDF text extraction, and OpenAI only if enabled as an alternative provider, as described in the AI features section.",
         "NHTSA vPIC for VIN and vehicle-information lookup.",
         "Vercel for website hosting and delivery.",
         "Microsoft Clarity for consent-based website analytics.",
@@ -136,7 +136,7 @@ const privacyEn: LegalDocument = {
     },
     {
       heading: "17. International transfers",
-      paragraphs: ["Eliyo is operated from Poland, but some providers may process information in other countries. Where required, transfers are supported by adequacy decisions, Standard Contractual Clauses, the UK International Data Transfer Addendum or another recognized mechanism. Protections in a destination country may differ from those in your country."],
+      paragraphs: ["Eliyo is operated from Poland. Eliyo’s primary Supabase database is hosted in Ireland. External services may process information in other countries when delivering their functions, including VIN lookup and AI processing. Where required, transfers are supported by adequacy decisions, Standard Contractual Clauses, the UK International Data Transfer Addendum or another recognized mechanism. Protections in a destination country may differ from those in your country. Contact us using the email below to ask which safeguards apply to a particular transfer or to request a copy of those safeguards where applicable."],
     },
     {
       heading: "18. Retention",

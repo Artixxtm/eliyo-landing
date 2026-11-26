@@ -1403,6 +1403,19 @@ button {
   height: 64%;
 }
 
+.site-footer__product-hunt {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  margin-top: 18px;
+}
+
+.site-footer__product-hunt img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
 .site-footer--landing .site-footer__links {
   display: flex;
   width: 100%;
