@@ -2459,6 +2459,78 @@ button {
   font-weight: 760;
 }
 
+.founder-credit {
+  width: min(1000px, calc(100% - 32px));
+  margin: 0 auto;
+  padding-bottom: clamp(18px, 2.5vw, 30px);
+  color: #65606a;
+  font-size: 0.875rem;
+  line-height: 1.4;
+  scroll-margin-top: 100px;
+}
+
+.founder-credit__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 20px;
+  padding: 12px 16px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.68);
+}
+
+.founder-credit h2 {
+  margin: 0;
+  color: var(--ink);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.founder-credit p {
+  margin: 2px 0 0;
+}
+
+.founder-credit__profiles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.founder-credit__profiles a {
+  display: inline-flex;
+  min-height: 34px;
+  align-items: center;
+  padding: 0 6px;
+  border-radius: 8px;
+  color: inherit;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.founder-credit__profiles a:hover,
+.founder-credit__profiles a:focus-visible {
+  background: rgba(115, 87, 232, 0.09);
+  color: #5943c3;
+}
+
+.founder-credit p a {
+  color: #5943c3;
+  text-underline-offset: 3px;
+}
+
+.founder-credit p a:hover {
+  color: var(--ink);
+}
+
+.founder-credit a:focus-visible {
+  outline: 2px solid var(--violet);
+  outline-offset: 2px;
+}
+
 .how-section {
   position: relative;
   z-index: 2;

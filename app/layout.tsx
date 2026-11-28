@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { ClarityConsent } from "./clarity-consent";
+import { founder } from "./site-founder";
 import { siteOrigin } from "./site-metadata";
 import "./globals.css";
 
@@ -42,11 +43,12 @@ export const metadata: Metadata = {
 
   authors: [
     {
-      name: "Artem Naumenko",
+      name: founder.name,
+      url: founder.id,
     },
   ],
 
-  creator: "Artem Naumenko",
+  creator: founder.name,
   publisher: "Eliyo",
 
   category: "automotive",

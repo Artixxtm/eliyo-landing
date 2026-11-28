@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { FaAndroid, FaApple } from "react-icons/fa";
 import { FeaturedIn } from "./featured-in";
+import { FounderCredit } from "./founder-credit";
 import { LabInvite } from "./lab-invite";
 import { SiteNav } from "./site-nav";
 import { SiteFooter } from "./site-footer";
@@ -293,6 +294,7 @@ export function LandingPage({ locale = "en" }: { locale?: Locale }) {
       <LabInvite locale={locale} />
 
       <SiteFooter locale={locale} landing />
+      <FounderCredit locale={locale} />
     </main>
   );
 }

@@ -1,5 +1,6 @@
 import Image from "next/image";
 import type { Locale } from "./site-copy";
+import { founder } from "./site-founder";
 import { socialProfiles } from "./site-socials";
 import styles from "./featured-in.module.css";
 
@@ -58,9 +59,9 @@ const copy = {
 const siteUrl = "https://eliyo.app/";
 const appId = `${siteUrl}#app`;
 const productHuntProfile = "https://www.producthunt.com/products/eliyo";
+const articleRefs = coverage.map(({ url }) => ({ "@id": url }));
 
-const structuredData = {
-  "@context": "https://schema.org",
+const application = {
   "@type": "MobileApplication",
   "@id": appId,
   name: "Eliyo",
@@ -77,16 +78,26 @@ const structuredData = {
     ...socialProfiles.map(({ url }) => url),
     ...(process.env.NEXT_PUBLIC_ELIYO_PRODUCT_HUNT_LIVE === "true" ? [productHuntProfile] : []),
   ],
-  creator: {
-    "@type": "Person",
-    "@id": `${siteUrl}#creator`,
-    name: "Artem Naumenko",
-    sameAs: [
-      "https://apps.apple.com/us/developer/artem-naumenko/id6819023329",
-      "https://peerlist.io/artemnaumenko",
-    ],
-  },
-  subjectOf: coverage.map(({ publisher, publisherName, headline, datePublished, url, language }) => ({
+  creator: { "@id": founder.id },
+  subjectOf: articleRefs,
+};
+
+const person = {
+  "@type": "Person",
+  "@id": founder.id,
+  name: founder.name,
+  alternateName: founder.alternateName,
+  givenName: founder.givenName,
+  familyName: founder.familyName,
+  jobTitle: founder.jobTitle,
+  description: founder.description,
+  knowsAbout: founder.knowsAbout,
+  sameAs: founder.profiles.map(({ url }) => url),
+  subjectOf: articleRefs,
+};
+
+const articles = coverage.map(
+  ({ publisher, publisherName, headline, datePublished, url, language }) => ({
     "@type": "NewsArticle",
     "@id": url,
     url,
@@ -94,8 +105,13 @@ const structuredData = {
     datePublished,
     inLanguage: language,
     publisher: { "@type": "Organization", name: publisherName ?? publisher },
-    about: { "@id": appId },
-  })),
+    about: [{ "@id": appId }, { "@id": founder.id }],
+  }),
+);
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [application, person, ...articles],
 };
 
 export function FeaturedIn({ locale }: { locale: Locale }) {
