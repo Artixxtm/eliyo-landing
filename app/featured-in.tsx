@@ -1,0 +1,134 @@
+import Image from "next/image";
+import type { Locale } from "./site-copy";
+import { socialProfiles } from "./site-socials";
+import styles from "./featured-in.module.css";
+
+type PressArticle = {
+  publisher: string;
+  publisherName?: string;
+  headline: string;
+  datePublished: string;
+  url: string;
+  language: "en" | "uk";
+  logo?: { src: string; width: number; height: number };
+};
+
+const coverage: PressArticle[] = [
+  {
+    publisher: "dev.ua",
+    headline: "Український розробник створив цифрового помічника для обслуговування автомобіля. Першу 1000 користувачів Eliyo він залучив через Threads",
+    datePublished: "2026-11-16T12:01:00+02:00",
+    url: "https://dev.ua/news/eliyo-1794815807",
+    language: "uk",
+    logo: { src: "/press/dev-ua.svg", width: 99, height: 28 },
+  },
+  {
+    publisher: "#ШОТАМ",
+    headline: "План техоглядів, облік витрат і сімейний доступ: українець створив застосунок для водіїв",
+    datePublished: "2026-11-17T12:57:08+00:00",
+    url: "https://shotam.info/plan-tekhohliadiv-oblik-vytrat-i-simeynyy-dostup-ukrainets-stvoryv-zastosunok-dlia-vodiiv/",
+    language: "uk",
+    logo: { src: "/press/shotam.svg", width: 132, height: 23 },
+  },
+  {
+    publisher: "Lutsk Investment",
+    headline: "Ukrainian developer created a digital assistant for car maintenance. He attracted the first 1000 Eliyo users through Threads",
+    datePublished: "2026-11-16T10:01:00+02:00",
+    url: "https://invest-ua.com/en/news/ukrayinskyy-rozrobnyk-stvoryv-tsyfrovoho-pomichnyka-dlya-obsluhovuvannya-avtomobilya-pershu-1000-korystuvachiv-eliyo-vin",
+    language: "en",
+  },
+  {
+    publisher: "Інформатор",
+    publisherName: "Інформатор Україна",
+    headline: "Український розробник створив застосунок Eliyo для обслуговування авто і набрав тисячу користувачів через Threads",
+    datePublished: "2026-11-18T06:53:44+02:00",
+    url: "https://informator.ua/uk/ukrajinskiy-rozrobnik-stvoriv-zastosunok-eliyo-dlya-obslugovuvannya-avto-i-nabrav-tisyachu-koristuvachiv-cherez-threads",
+    language: "uk",
+    logo: { src: "/press/informator.svg", width: 144, height: 22 },
+  },
+];
+
+const copy = {
+  en: { heading: "Featured in", article: "Read about Eliyo in" },
+  uk: { heading: "Про нас у медіа", article: "Читати про Eliyo в медіа" },
+  pl: { heading: "O nas w mediach", article: "Przeczytaj o Eliyo w serwisie" },
+  ru: { heading: "О нас в СМИ", article: "Читать о Eliyo в издании" },
+} satisfies Record<Locale, { heading: string; article: string }>;
+
+const siteUrl = "https://eliyo.app/";
+const appId = `${siteUrl}#app`;
+const productHuntProfile = "https://www.producthunt.com/products/eliyo";
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "MobileApplication",
+  "@id": appId,
+  name: "Eliyo",
+  url: siteUrl,
+  description: "Eliyo is a personal car assistant for maintenance reminders, mileage, expenses, documents and service history. It is free to download and offers an optional Eliyo+ subscription.",
+  operatingSystem: ["iOS", "Android"],
+  applicationCategory: "UtilitiesApplication",
+  applicationSubCategory: "Automotive",
+  offers: { "@type": "Offer", name: "Free download", price: 0 },
+  sameAs: [
+    "https://apps.apple.com/us/app/eliyo-your-car-assistant/id6819023327",
+    "https://play.google.com/store/apps/details?id=app.eliyo.mobile",
+    "https://peerlist.io/artemnaumenko/project/eliyo--personal-car-assistant",
+    ...socialProfiles.map(({ url }) => url),
+    ...(process.env.NEXT_PUBLIC_ELIYO_PRODUCT_HUNT_LIVE === "true" ? [productHuntProfile] : []),
+  ],
+  creator: {
+    "@type": "Person",
+    "@id": `${siteUrl}#creator`,
+    name: "Artem Naumenko",
+    sameAs: [
+      "https://apps.apple.com/us/developer/artem-naumenko/id6819023329",
+      "https://peerlist.io/artemnaumenko",
+    ],
+  },
+  subjectOf: coverage.map(({ publisher, publisherName, headline, datePublished, url, language }) => ({
+    "@type": "NewsArticle",
+    "@id": url,
+    url,
+    headline,
+    datePublished,
+    inLanguage: language,
+    publisher: { "@type": "Organization", name: publisherName ?? publisher },
+    about: { "@id": appId },
+  })),
+};
+
+export function FeaturedIn({ locale }: { locale: Locale }) {
+  const t = copy[locale];
+
+  return (
+    <section className={styles.section} aria-labelledby="featured-in-title">
+      <h3 id="featured-in-title">{t.heading}</h3>
+      <ul className={styles.logos} role="list">
+        {coverage.map(({ publisher, url, logo, language }) => (
+          <li key={url}>
+            <a
+              href={url}
+              hrefLang={language}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`${t.article} ${publisher}`}
+            >
+              {logo ? (
+                <Image {...logo} alt={publisher} />
+              ) : (
+                <span className={styles.wordmark}>{publisher}</span>
+              )}
+            </a>
+          </li>
+        ))}
+      </ul>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(structuredData).replace(/</g, "\\u003c"),
+        }}
+      />
+    </section>
+  );
+}

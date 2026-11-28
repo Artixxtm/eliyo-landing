@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { localeConfig, localeOrder, localizedPath, type ResourceKind } from "./resource-copy";
+import { localizedPath, type ResourceKind } from "./resource-copy";
+import { localizedAlternates } from "./site-metadata";
 import type { Locale } from "./site-copy";
 
 const descriptions: Record<Locale, Record<ResourceKind, string>> = {
@@ -40,12 +41,10 @@ export function createResourceMetadata(resource: ResourceKind, locale: Locale): 
   const title = `${titles[locale][resource]} - Eliyo`;
   const description = descriptions[locale][resource];
   const path = localizedPath(locale, resource);
-  const languages = Object.fromEntries(localeOrder.map((item) => [localeConfig[item].lang, localizedPath(item, resource)]));
-
   return {
     title,
     description,
-    alternates: { canonical: path, languages: { ...languages, "x-default": localizedPath("en", resource) } },
+    alternates: { canonical: path, languages: localizedAlternates(`/${resource}`) },
     openGraph: { title, description, url: path, siteName: "Eliyo", locale: locale === "uk" ? "uk_UA" : locale === "pl" ? "pl_PL" : locale === "ru" ? "ru_RU" : "en_US", type: "website", images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "Eliyo personal car assistant" }] },
     twitter: { card: "summary_large_image", title, description, images: ["/og-image.jpg"] },
   };

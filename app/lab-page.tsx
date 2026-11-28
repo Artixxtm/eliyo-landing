@@ -31,24 +31,12 @@ const metadataCopy: Record<Locale, { title: string; description: string; locale:
 export function createLabMetadata(locale: Locale): Metadata {
   const content = metadataCopy[locale];
   const path = localizedSitePath(locale, "lab");
-  return {
-    ...createPageMetadata({ title: content.title, description: content.description, path, locale: content.locale }),
-    alternates: {
-      canonical: path,
-      languages: {
-        en: "/lab",
-        uk: "/ua/lab",
-        pl: "/pl/lab",
-        ru: "/ru/lab",
-        "x-default": "/lab",
-      },
-    },
-  };
+  return createPageMetadata({ ...content, path, suffix: "/lab" });
 }
 
 export function LabPage({ locale }: { locale: Locale }) {
   return (
-    <main className={`lab-page locale-${locale}`} id="top">
+    <main className={`lab-page locale-${locale}`} id="top" lang={locale}>
       <SiteNav locale={locale} page="lab" />
       <EliyoLab locale={locale} standalone />
       <SiteFooter locale={locale} landing />

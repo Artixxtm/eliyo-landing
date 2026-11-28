@@ -1,12 +1,10 @@
 import type { Metadata } from "next";
 import { ClarityConsent } from "./clarity-consent";
+import { siteOrigin } from "./site-metadata";
 import "./globals.css";
 
-const SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL ?? "https://eliyo.app";
-
 export const metadata: Metadata = {
-  metadataBase: new URL(SITE_URL),
+  metadataBase: new URL(siteOrigin),
 
   title: {
     default: "Eliyo - Personal Car Assistant",
@@ -64,17 +62,6 @@ export const metadata: Metadata = {
     apple: "/icon-192.png",
   },
 
-  alternates: {
-    canonical: "/",
-    languages: {
-      en: "/",
-      uk: "/ua",
-      pl: "/pl",
-      ru: "/ru",
-      "x-default": "/",
-    },
-  },
-
   robots: {
     index: true,
     follow: true,
@@ -90,7 +77,7 @@ export const metadata: Metadata = {
 
   openGraph: {
     type: "website",
-    url: SITE_URL,
+    url: siteOrigin,
     siteName: "Eliyo",
 
     title: "Eliyo - Know What Your Car Needs Next",

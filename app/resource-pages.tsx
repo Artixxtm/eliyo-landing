@@ -6,7 +6,7 @@ import type { Locale } from "./site-copy";
 function ResourceFrame({ locale, resource, children }: { locale: Locale; resource: ResourceKind; children: React.ReactNode }) {
   const t = resourceCopy[locale];
   return (
-    <div className="resource-shell">
+    <div className="resource-shell" lang={locale}>
       <ResourceHeader locale={locale} resource={resource} />
       <main className="help-page">
         <a className="resource-back" href={localizedPath(locale)}>← {t.back}</a>

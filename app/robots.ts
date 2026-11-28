@@ -1,3 +1,5 @@
+import { siteOrigin } from "./site-metadata";
+
 export default function robots() {
   return {
     rules: {
@@ -5,6 +7,6 @@ export default function robots() {
       allow: "/",
       disallow: ["/control/", "/api/internal/", "/invite/", "/r/"],
     },
-    sitemap: "https://eliyo.app/sitemap.xml",
+    sitemap: `${siteOrigin}/sitemap.xml`,
   };
 }

@@ -1,4 +1,16 @@
 import type { Metadata } from "next";
+import { localeConfig, localeOrder } from "./resource-copy";
+
+export const siteOrigin = new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://eliyo.app").origin;
+
+export function localizedAlternates(suffix = "") {
+  const languages = Object.fromEntries(localeOrder.map((locale) => {
+    const { lang, prefix } = localeConfig[locale];
+    return [lang, `${prefix}${suffix}` || "/"];
+  }));
+
+  return { ...languages, "x-default": languages.en };
+}
 
 const socialImage = {
   url: "/og-image.jpg",
@@ -12,17 +24,20 @@ export function createPageMetadata({
   description,
   path,
   locale,
+  suffix = "",
 }: {
   title: string;
   description: string;
   path: string;
   locale: string;
+  suffix?: string;
 }): Metadata {
   return {
     title,
     description,
     alternates: {
       canonical: path,
+      languages: localizedAlternates(suffix),
     },
     openGraph: {
       title,

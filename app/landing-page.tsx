@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { FaAndroid, FaApple } from "react-icons/fa";
+import { FeaturedIn } from "./featured-in";
 import { LabInvite } from "./lab-invite";
 import { SiteNav } from "./site-nav";
 import { SiteFooter } from "./site-footer";
@@ -117,6 +118,7 @@ function ProductStory({ locale }: { locale: Locale }) {
           <strong>{about.title}</strong> <span>{about.intro}</span>{" "}
           <em>{about.accent}</em>
         </h2>
+        <FeaturedIn locale={locale} />
       </div>
     </section>
   );
@@ -246,7 +248,7 @@ export function LandingPage({ locale = "en" }: { locale?: Locale }) {
   }, [locale]);
 
   return (
-    <main className={`landing-page locale-${locale}`} id="top">
+    <main className={`landing-page locale-${locale}`} id="top" lang={locale}>
       <SiteNav locale={locale} />
 
       <section className="hero-only" aria-labelledby="hero-title">
