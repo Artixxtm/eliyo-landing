@@ -14,13 +14,19 @@
 }
 
 .logos {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  display: flex;
+  flex-wrap: wrap;
   align-items: center;
+  justify-content: center;
   gap: 6px 16px;
-  margin: 0;
+  margin: 0 auto;
   padding: 0;
   list-style: none;
+}
+
+.logos li {
+  flex: 0 0 124px;
+  max-width: 100%;
 }
 
 .logos a {
@@ -61,11 +67,15 @@
   text-transform: uppercase;
 }
 
+@media (max-width: 730px) {
+  .logos {
+    max-width: 460px;
+  }
+}
+
 @media (max-width: 580px) {
   .logos {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    width: min(100%, 360px);
-    margin-inline: auto;
+    max-width: 360px;
   }
 }
 

@@ -4,6 +4,8 @@ import { founder } from "./site-founder";
 import { socialProfiles } from "./site-socials";
 import styles from "./featured-in.module.css";
 
+type ArticleCredit = { name: string; url: string };
+
 type PressArticle = {
   publisher: string;
   publisherName?: string;
@@ -12,6 +14,8 @@ type PressArticle = {
   url: string;
   language: "en" | "uk";
   logo?: { src: string; width: number; height: number };
+  author?: ArticleCredit;
+  editor?: ArticleCredit;
 };
 
 const coverage: PressArticle[] = [
@@ -38,6 +42,16 @@ const coverage: PressArticle[] = [
     url: "https://invest-ua.com/en/news/ukrayinskyy-rozrobnyk-stvoryv-tsyfrovoho-pomichnyka-dlya-obsluhovuvannya-avtomobilya-pershu-1000-korystuvachiv-eliyo-vin",
     language: "en",
   },
+    {
+    publisher: "misto.media",
+    headline: "Український розробник створив цифрового помічника для обліку витрат і ремонту авто",
+    datePublished: "2026-11-29T15:00:00+02:00",
+    url: "https://misto.media/news/6171-ukrayinskyy-rozrobnyk-stvoryv-tsyfrovoho-pomichnyka-dlia-obliku-vytrat-i-remontu-avto",
+    language: "uk",
+    logo: { src: "/press/misto-media.svg", width: 130, height: 15 },
+    author: { name: "Анна Артюх", url: "https://misto.media/authors/anna-artiukh" },
+    editor: { name: "Тетяна Приймачок", url: "https://misto.media/authors/tetiana-pryymachok" },
+  },
   {
     publisher: "Інформатор",
     publisherName: "Інформатор Україна",
@@ -46,7 +60,7 @@ const coverage: PressArticle[] = [
     url: "https://informator.ua/uk/ukrajinskiy-rozrobnik-stvoriv-zastosunok-eliyo-dlya-obslugovuvannya-avto-i-nabrav-tisyachu-koristuvachiv-cherez-threads",
     language: "uk",
     logo: { src: "/press/informator.svg", width: 144, height: 22 },
-  },
+  }
 ];
 
 const copy = {
@@ -97,7 +111,7 @@ const person = {
 };
 
 const articles = coverage.map(
-  ({ publisher, publisherName, headline, datePublished, url, language }) => ({
+  ({ publisher, publisherName, headline, datePublished, url, language, author, editor }) => ({
     "@type": "NewsArticle",
     "@id": url,
     url,
@@ -105,6 +119,8 @@ const articles = coverage.map(
     datePublished,
     inLanguage: language,
     publisher: { "@type": "Organization", name: publisherName ?? publisher },
+    author: author && { "@type": "Person", ...author },
+    editor: editor && { "@type": "Person", ...editor },
     about: [{ "@id": appId }, { "@id": founder.id }],
   }),
 );
