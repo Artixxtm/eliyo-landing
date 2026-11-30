@@ -1,5 +1,6 @@
 .section {
-  width: min(100%, 700px);
+  container-type: inline-size;
+  width: min(100%, 824px);
   margin: clamp(40px, 5.5vw, 84px) auto 0;
 }
 
@@ -14,19 +15,13 @@
 }
 
 .logos {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   align-items: center;
-  justify-content: center;
   gap: 6px 16px;
   margin: 0 auto;
   padding: 0;
   list-style: none;
-}
-
-.logos li {
-  flex: 0 0 124px;
-  max-width: 100%;
 }
 
 .logos a {
@@ -60,6 +55,15 @@
   height: auto;
 }
 
+.ukrNetLogo {
+  filter: brightness(0.65);
+  transition: filter 160ms ease;
+}
+
+.logos a:is(:hover, :focus-visible) .ukrNetLogo {
+  filter: none;
+}
+
 .wordmark {
   color: #0a2f52;
   font: 700 clamp(0.875rem, 2.8vw, 1.0625rem)/1 Georgia, serif;
@@ -67,20 +71,23 @@
   text-transform: uppercase;
 }
 
-@media (max-width: 730px) {
+@container (width < 824px) {
   .logos {
-    max-width: 460px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    max-width: 404px;
   }
 }
 
-@media (max-width: 580px) {
+@container (width < 330px) {
   .logos {
-    max-width: 360px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: 264px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .logos a {
+  .logos a,
+  .ukrNetLogo {
     transition: none;
   }
 }

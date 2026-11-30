@@ -13,10 +13,14 @@ type PressArticle = {
   datePublished: string;
   url: string;
   language: "en" | "uk";
-  logo?: { src: string; width: number; height: number };
+  aboutFounder: boolean;
+  sourceUrl?: string;
+  logo?: { src: string; width: number; height: number; className?: string };
   author?: ArticleCredit;
   editor?: ArticleCredit;
 };
+
+const mistoArticleUrl = "https://misto.media/news/6171-ukrayinskyy-rozrobnyk-stvoryv-tsyfrovoho-pomichnyka-dlia-obliku-vytrat-i-remontu-avto";
 
 const coverage: PressArticle[] = [
   {
@@ -25,6 +29,7 @@ const coverage: PressArticle[] = [
     datePublished: "2026-11-16T12:01:00+02:00",
     url: "https://dev.ua/news/eliyo-1794815807",
     language: "uk",
+    aboutFounder: true,
     logo: { src: "/press/dev-ua.svg", width: 99, height: 28 },
   },
   {
@@ -33,6 +38,7 @@ const coverage: PressArticle[] = [
     datePublished: "2026-11-17T12:57:08+00:00",
     url: "https://shotam.info/plan-tekhohliadiv-oblik-vytrat-i-simeynyy-dostup-ukrainets-stvoryv-zastosunok-dlia-vodiiv/",
     language: "uk",
+    aboutFounder: true,
     logo: { src: "/press/shotam.svg", width: 132, height: 23 },
   },
   {
@@ -41,13 +47,25 @@ const coverage: PressArticle[] = [
     datePublished: "2026-11-16T10:01:00+02:00",
     url: "https://invest-ua.com/en/news/ukrayinskyy-rozrobnyk-stvoryv-tsyfrovoho-pomichnyka-dlya-obsluhovuvannya-avtomobilya-pershu-1000-korystuvachiv-eliyo-vin",
     language: "en",
+    aboutFounder: true,
   },
-    {
+  {
+    publisher: "UKR.NET",
+    headline: "Лучанам презентували цифрового помічника для обліку витрат і ремонту авто",
+    datePublished: "2026-11-29T15:01:00+02:00",
+    url: "https://www.ukr.net/news/details/lutsk/120744135.html",
+    language: "uk",
+    aboutFounder: false,
+    sourceUrl: mistoArticleUrl,
+    logo: { src: "/press/ukr-net.svg", width: 235, height: 69, className: styles.ukrNetLogo },
+  },
+  {
     publisher: "misto.media",
     headline: "Український розробник створив цифрового помічника для обліку витрат і ремонту авто",
     datePublished: "2026-11-29T15:00:00+02:00",
-    url: "https://misto.media/news/6171-ukrayinskyy-rozrobnyk-stvoryv-tsyfrovoho-pomichnyka-dlia-obliku-vytrat-i-remontu-avto",
+    url: mistoArticleUrl,
     language: "uk",
+    aboutFounder: true,
     logo: { src: "/press/misto-media.svg", width: 130, height: 15 },
     author: { name: "Анна Артюх", url: "https://misto.media/authors/anna-artiukh" },
     editor: { name: "Тетяна Приймачок", url: "https://misto.media/authors/tetiana-pryymachok" },
@@ -59,8 +77,9 @@ const coverage: PressArticle[] = [
     datePublished: "2026-11-18T06:53:44+02:00",
     url: "https://informator.ua/uk/ukrajinskiy-rozrobnik-stvoriv-zastosunok-eliyo-dlya-obslugovuvannya-avto-i-nabrav-tisyachu-koristuvachiv-cherez-threads",
     language: "uk",
+    aboutFounder: true,
     logo: { src: "/press/informator.svg", width: 144, height: 22 },
-  }
+  },
 ];
 
 const copy = {
@@ -107,12 +126,12 @@ const person = {
   description: founder.description,
   knowsAbout: founder.knowsAbout,
   sameAs: founder.profiles.map(({ url }) => url),
-  subjectOf: articleRefs,
+  subjectOf: coverage.filter(({ aboutFounder }) => aboutFounder).map(({ url }) => ({ "@id": url })),
 };
 
 const articles = coverage.map(
-  ({ publisher, publisherName, headline, datePublished, url, language, author, editor }) => ({
-    "@type": "NewsArticle",
+  ({ publisher, publisherName, headline, datePublished, url, language, author, editor, aboutFounder, sourceUrl }) => ({
+    "@type": sourceUrl ? "WebPage" : "NewsArticle",
     "@id": url,
     url,
     headline,
@@ -121,7 +140,8 @@ const articles = coverage.map(
     publisher: { "@type": "Organization", name: publisherName ?? publisher },
     author: author && { "@type": "Person", ...author },
     editor: editor && { "@type": "Person", ...editor },
-    about: [{ "@id": appId }, { "@id": founder.id }],
+    about: [{ "@id": appId }, ...(aboutFounder ? [{ "@id": founder.id }] : [])],
+    isBasedOn: sourceUrl && { "@id": sourceUrl },
   }),
 );
 
