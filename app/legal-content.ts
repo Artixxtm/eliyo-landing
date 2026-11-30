@@ -181,7 +181,7 @@ const privacyEn: LegalDocument = {
     },
     {
       heading: "25. Changes and contact",
-      paragraphs: ["We may update this Privacy Policy when Eliyo, its providers or applicable requirements change. The updated version will show a revised date, and we will provide additional notice or request consent where required. Privacy, legal, support and data requests may be sent to Artem Naumenko, operator of Eliyo, Poland, at eliyo.app@gmail.com. Postal address: Wojciecha Bogusławskiego 6, lok. 11, 26-610 Radom, Poland."],
+      paragraphs: ["We may update this Privacy Policy when Eliyo, its providers or applicable requirements change. The updated version will show a revised date, and we will provide additional notice or request consent where required. Privacy, legal, support and data requests may be sent to Artem Naumenko, operator of Eliyo, Poland, at eliyo.app@gmail.com. Street: Wojciecha Bogusławskiego."],
     },
   ],
 };
@@ -214,7 +214,7 @@ const termsEn: LegalDocument = {
     { heading: "18. Google Play terms", paragraphs: ["If you obtain Eliyo through Google Play, these Terms are between you and the operator, not Google. Google is not responsible for maintaining Eliyo. Purchases, cancellation and refunds are also subject to Google Play policies, and your use must comply with Google Play terms."] },
     { heading: "19. Governing law and consumer rights", paragraphs: ["These Terms are governed by Polish law. If you are a consumer, this does not remove mandatory rights or protections in the country where you habitually reside, or require you to bring a claim only in Poland where applicable law permits another jurisdiction. Before formal proceedings, you may contact eliyo.app@gmail.com so we can try to resolve the issue."] },
     { heading: "20. Language", paragraphs: ["The English version is canonical. Localized versions are provided for convenience and should preserve the same legal meaning. Mandatory local-language requirements and rights remain unaffected."] },
-    { heading: "21. Changes and contact", paragraphs: ["We may update these Terms when Eliyo, its subscriptions, providers or legal obligations change. The updated version will show a revised date, with additional notice where a change materially affects your rights or where law requires it. Material changes will not retroactively reduce rights already acquired during an existing paid period. Where applicable law requires your consent to a material change, the change will not take effect for you unless that consent is obtained.", "Questions may be sent to Artem Naumenko, operator of Eliyo, Poland, at eliyo.app@gmail.com. Postal address: Wojciecha Bogusławskiego 6, lok. 11, 26-610 Radom, Poland."] },
+    { heading: "21. Changes and contact", paragraphs: ["We may update these Terms when Eliyo, its subscriptions, providers or legal obligations change. The updated version will show a revised date, with additional notice where a change materially affects your rights or where law requires it. Material changes will not retroactively reduce rights already acquired during an existing paid period. Where applicable law requires your consent to a material change, the change will not take effect for you unless that consent is obtained.", "Questions may be sent to Artem Naumenko, operator of Eliyo, Poland, at eliyo.app@gmail.com. Street: Wojciecha Bogusławskiego."] },
   ],
 };
 
