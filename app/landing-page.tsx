@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { FaAndroid, FaApple } from "react-icons/fa";
+import { useEffect, useState, useSyncExternalStore } from "react";
+import { FaAndroid, FaApple, FaProductHunt } from "react-icons/fa";
 import { FeaturedIn } from "./featured-in";
 import { FounderCredit } from "./founder-credit";
 import { LabInvite } from "./lab-invite";
@@ -55,6 +55,56 @@ const googlePlayBadge: Record<Locale, { label: string; title: string }> = {
   pl: { label: "Już w Google Play", title: "Pobierz" },
   ru: { label: "Уже в Google Play", title: "Скачать" },
 };
+
+const productHuntCopy: Record<Locale, { today: string; regular: string }> = {
+  en: { today: "Launched on Product Hunt today", regular: "Eliyo on Product Hunt" },
+  uk: { today: "Сьогодні стартуємо на Product Hunt", regular: "Eliyo на Product Hunt" },
+  pl: { today: "Dziś debiutujemy na Product Hunt", regular: "Eliyo na Product Hunt" },
+  ru: { today: "Сегодня запустились на Product Hunt", regular: "Eliyo на Product Hunt" },
+};
+
+const launchStart = Date.parse("2026-12-04T00:01:00-08:00");
+const launchEnd = Date.parse("2026-12-05T00:00:00-08:00");
+
+function isProductHuntLaunchDay() {
+  const now = Date.now();
+  return now >= launchStart && now < launchEnd;
+}
+
+function subscribeToLaunchDay(onChange: () => void) {
+  let timer: number | undefined;
+
+  function schedule() {
+    const now = Date.now();
+    const next = now < launchStart ? launchStart : launchEnd;
+    if (now < next) {
+      timer = window.setTimeout(() => {
+        onChange();
+        schedule();
+      }, Math.min(next - now, 2_147_483_647));
+    }
+  }
+
+  schedule();
+  return () => window.clearTimeout(timer);
+}
+
+function ProductHuntLaunchBadge({ locale }: { locale: Locale }) {
+  const today = useSyncExternalStore(subscribeToLaunchDay, isProductHuntLaunchDay, () => false);
+  const label = productHuntCopy[locale];
+
+  return (
+    <a
+      className="hero-product-hunt"
+      href="https://www.producthunt.com/products/eliyo?launch=eliyo"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      <FaProductHunt aria-hidden="true" />
+      {today ? label.today : label.regular}
+    </a>
+  );
+}
 
 function PlatformBadge({
   platform,
@@ -264,6 +314,7 @@ export function LandingPage({ locale = "en" }: { locale?: Locale }) {
         </div>
 
         <section className="hero-message">
+          <ProductHuntLaunchBadge locale={locale} />
           <h1 id="hero-title" aria-label={heroLines[locale].join(" ")}>
             <HeroTitle lines={heroLines[locale]} />
           </h1>
